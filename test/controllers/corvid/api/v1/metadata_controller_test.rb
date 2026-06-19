@@ -22,10 +22,10 @@ class Corvid::Api::V1::MetadataControllerTest < ActionDispatch::IntegrationTest
     assert_equal "server", server["mode"]
 
     resource_types = server["resource"].map { |r| r["type"] }
-    assert_includes resource_types, "Patient"
-    assert_includes resource_types, "PrcReferral"
-    assert_includes resource_types, "EligibilityChecklist"
-    assert_includes resource_types, "PrcEligibilityDecision"
+    assert_equal [ "PrcEligibilityDecision" ], resource_types
+
+    operation_names = server["operation"].map { |o| o["name"] }
+    assert_includes operation_names, "check"
   end
 
   test "show does not require X-Tenant-Identifier header" do

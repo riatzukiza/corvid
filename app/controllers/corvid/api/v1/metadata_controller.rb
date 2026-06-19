@@ -43,91 +43,6 @@ module Corvid
               },
               resource: [
                 {
-                  type: "Patient",
-                  profile: "http://hl7.org/fhir/StructureDefinition/Patient",
-                  interaction: [
-                    { code: "read" },
-                    { code: "search-type" }
-                  ],
-                  searchParam: [
-                    { name: "name", type: "string" },
-                    { name: "identifier", type: "token" }
-                  ]
-                },
-                {
-                  type: "ServiceRequest",
-                  profile: "http://hl7.org/fhir/StructureDefinition/ServiceRequest",
-                  interaction: [
-                    { code: "read" },
-                    { code: "create" },
-                    { code: "update" },
-                    { code: "search-type" }
-                  ],
-                  searchParam: [
-                    { name: "patient", type: "reference" },
-                    { name: "status", type: "token" }
-                  ]
-                },
-                {
-                  type: "CareTeam",
-                  profile: "http://hl7.org/fhir/StructureDefinition/CareTeam",
-                  interaction: [
-                    { code: "read" },
-                    { code: "search-type" }
-                  ],
-                  searchParam: [
-                    { name: "patient", type: "reference" }
-                  ]
-                },
-                {
-                  type: "Coverage",
-                  profile: "http://hl7.org/fhir/StructureDefinition/Coverage",
-                  interaction: [
-                    { code: "read" },
-                    { code: "search-type" }
-                  ],
-                  searchParam: [
-                    { name: "beneficiary", type: "reference" }
-                  ]
-                },
-                {
-                  type: "Claim",
-                  profile: "http://hl7.org/fhir/StructureDefinition/Claim",
-                  interaction: [
-                    { code: "create" }
-                  ]
-                },
-                {
-                  type: "PrcReferral",
-                  profile: "https://lakeraven.com/fhir/StructureDefinition/corvid-prc-referral",
-                  interaction: [
-                    { code: "read" },
-                    { code: "create" },
-                    { code: "update" },
-                    { code: "search-type" }
-                  ],
-                  searchParam: [
-                    { name: "patient", type: "reference" },
-                    { name: "facility", type: "token" },
-                    { name: "status", type: "token" }
-                  ]
-                },
-                {
-                  type: "EligibilityChecklist",
-                  profile: "https://lakeraven.com/fhir/StructureDefinition/corvid-eligibility-checklist",
-                  interaction: [
-                    { code: "read" },
-                    { code: "create" },
-                    { code: "update" }
-                  ],
-                  operation: [
-                    {
-                      name: "check",
-                      definition: "https://lakeraven.com/fhir/OperationDefinition/corvid-eligibility-check"
-                    }
-                  ]
-                },
-                {
                   type: "PrcEligibilityDecision",
                   profile: "https://lakeraven.com/fhir/StructureDefinition/corvid-prc-eligibility-decision",
                   interaction: [
@@ -135,9 +50,11 @@ module Corvid
                     { code: "search-type" }
                   ],
                   searchParam: [
-                    { name: "patient", type: "token" },
-                    { name: "facility", type: "token" },
-                    { name: "eligible", type: "token" }
+                    { name: "person_identifier", type: "token" },
+                    { name: "facility_identifier", type: "token" },
+                    { name: "eligible", type: "token" },
+                    { name: "decided_after", type: "date" },
+                    { name: "decided_before", type: "date" }
                   ]
                 }
               ],
